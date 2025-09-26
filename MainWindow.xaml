@@ -1,0 +1,147 @@
+﻿<Window x:Class="CSVHewader.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CSVHewader"
+        mc:Ignorable="d"
+        xmlns:SNL="clr-namespace:SNL;assembly=SNL"
+        BorderBrush="AliceBlue"
+        BorderThickness="3"
+        Foreground="White" Background="Black"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Normal"
+        ResizeMode="CanMinimize"
+        WindowStyle="SingleBorderWindow" 
+        SizeToContent="Manual"
+        Padding="1,1" 
+        Width="800"
+        Height="200"
+        FontSize="14"
+        SnapsToDevicePixels="True"
+        UseLayoutRounding="True"
+        Title="CSV_Analyzer"
+        Loaded="OnLoaded" >
+    <Window.Resources>
+        <!--Resources spanning application-->
+        <Style TargetType="Border">
+            <Setter Property="BorderBrush" Value="Gold"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="BorderThickness" Value="2"/>
+        </Style>
+        <Style TargetType="Calendar">
+            <Setter Property="Background" Value="LightBlue"/>
+            <Setter Property="BorderBrush" Value="DarkBlue"/>
+            <Setter Property="BorderThickness" Value="5"/>
+        </Style>
+        <Style TargetType="StackPanel">
+            <Setter Property="Margin" Value="1,1"/>
+        </Style>
+
+        <Style TargetType="Label">
+            <Setter Property ="Background" Value="DarkGreen"></Setter>
+            <Setter Property="Foreground" Value="White"></Setter>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="14"></Setter>
+            <Setter Property="Margin" Value="2,0"></Setter>
+            <Setter Property="FontFamily" Value="Times New Roman"></Setter>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="DarkGreen"></Setter>
+            <Setter Property="Foreground" Value="Gold"></Setter>
+            <Setter Property="FontFamily" Value="Times New Roman"></Setter>
+            <Setter Property="FontWeight" Value="Bold"></Setter>
+            <Setter Property="Margin" Value="4,2"></Setter>
+            <Setter Property="VerticalAlignment" Value="Stretch"></Setter>
+            <Setter Property="HorizontalAlignment" Value="Stretch"></Setter>
+        </Style>
+        <Style  TargetType="MenuItem">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="Navy"/>
+            <Setter Property="FontFamily" Value="Times New Roman"/>
+            <Setter Property="HorizontalAlignment" Value="Left"></Setter>
+            <Setter Property="VerticalAlignment" Value="Center"></Setter>
+            <Setter Property="Margin" Value="1,1"/>
+        </Style>
+        <Style TargetType="DataGridCell">
+            <Setter Property="TextBlock.HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+        </Style>
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="Background" Value="Navy"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style  TargetType="ComboBox">
+            <Setter Property="Background" Value="White"></Setter>
+            <Setter Property="Foreground" Value="Black"></Setter>
+            <Setter Property="FontSize" Value="18"></Setter>
+            <Setter Property="Margin" Value="2,0"></Setter>
+            <Setter Property="VerticalContentAlignment" Value="Center"></Setter>
+            <Setter Property="HorizontalContentAlignment" Value="Left"></Setter>
+        </Style>
+        <Style  TargetType="TextBlock">
+            <Setter Property="Background" Value="Navy"></Setter>
+            <Setter Property="Foreground" Value="White"></Setter>
+            <Setter Property="FontFamily" Value="Times New Roman"></Setter>
+            <Setter Property="FontStyle" Value="Normal"></Setter>
+            <Setter Property="FontWeight" Value="Bold"></Setter>
+            <Setter Property="Margin" Value="1,1"></Setter>
+            <Setter Property="TextAlignment" Value="Left"></Setter>
+            <Setter Property="VerticalAlignment" Value="Center"></Setter>
+        </Style>
+        <Style TargetType="ToolTip">
+            <Setter Property="FontFamily" Value="Times New Roman"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="20"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid ShowGridLines="True" Background="Navy">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <!--Menu-->
+        <Menu Grid.Row="0" Background="navy">
+            <MenuItem Header="File">
+                <MenuItem Header="Read CSV" Click="OnReadCSV"/>
+                <MenuItem Header="Pre/Prt Comparison" Click="OnPrePrtComparison"/>
+                <MenuItem Header="Quit" Click="OnQuit"/>
+            </MenuItem>
+            <MenuItem Header="Quit" Click="OnQuit"/>
+            <Separator/>
+            <ComboBox x:Name="PrintersCB" Width="300" SelectionChanged="OnChangePrinter"/>
+            <Button x:Name="SetupBtn" Content="Setup" Click="OnPrinterSetup"/>
+            <MenuItem Header="Quit" Click="OnQuit"/>
+        </Menu>
+        <!--file names-->
+        <StackPanel Orientation="Horizontal" Grid.Row="1" VerticalAlignment="Center" >
+            <Label Content="File Name: "/>
+            <TextBox x:Name="File1TB" TextAlignment="Center" 
+                     VerticalAlignment="Center"
+                HorizontalAlignment="Center"     HorizontalContentAlignment="Center"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Grid.Row="2" >
+            <Label Content="File Name: "/>
+            <TextBox x:Name="File2TB" VerticalAlignment="Center"
+                     TextAlignment="Center" HorizontalContentAlignment="Center"/>
+        </StackPanel>
+        <!--status bar-->
+        <StatusBar x:Name="SBR"  Grid.Row="3" Background="Navy">
+            <TextBox x:Name="S1"/>
+            <TextBox x:Name="S2"/>
+            <TextBox x:Name="S3"/>
+            <TextBox x:Name="S4"/>
+            <TextBox x:Name="S5"/>
+        </StatusBar>
+    </Grid>
+</Window>
